@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BD-Agency - Communication Médecin-Patient</title>
+    <style>
+         :root {
+            --primary-orange: #FF8C00;
+            --light-orange: #FFB366;
+            --dark-orange: #E67E00;
+            --dark-blue: #2C3E50;
+            --light-blue: #3498DB;
+            --light-gray: #f5f5f5;
+            --dark-text: #333333;
+            --light-text: #666666;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        
+        header {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-orange);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo::before {
+            content: "🏢";
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        
+        .agency-name {
+            font-weight: 800;
+            color: var(--primary-orange);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-text);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+        /* Hero Section */
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary-orange) 0%, var(--dark-orange) 100%);
+            padding: 150px 0 80px;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            background: white;
+            color: var(--primary-orange);
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-top: 1rem;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        /* Communication Section */
+        
+        .communication-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark-blue);
+            font-size: 2.5rem;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .feature-card {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-orange);
+        }
+        
+        .feature-card h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card p {
+            color: var(--light-text);
+        }
+        /* Demo Section */
+        
+        .demo-section {
+            padding: 5rem 0;
+            background: var(--light-gray);
+        }
+        
+        .demo-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .demo-phone {
+            background: #222;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            width: 300px;
+            margin: 0 auto;
+        }
+        
+        .demo-screen {
+            background: white;
+            border-radius: 20px;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .demo-screen-header {
+            background: var(--primary-orange);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .demo-screen-content {
+            padding: 1rem;
+            height: calc(100% - 60px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .message-content {
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        
+        .message.received .message-content {
+            background: #e6e6e6;
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message.sent .message-content {
+            background: var(--primary-orange);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--light-text);
+            margin-top: 5px;
+        }
+        
+        .message-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .message-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+        
+        .message-input button {
+            background: var(--primary-orange);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+        }
+        
+        .demo-description {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .demo-description h3 {
+            color: var(--dark-blue);
+            font-size: 1.8rem;
+        }
+        
+        .demo-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .demo-feature-icon {
+            background: var(--primary-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* Process Section */
+        
+        .process-section {
+            padding: 5rem 0;
+            background: white;
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            counter-reset: step-counter;
+        }
+        
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            background: var(--primary-orange);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .process-step h3 {
+            color: var(--dark-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .process-step p {
+            color: var(--light-text);
+        }
+        /* Contact Section */
+        
+        .contact-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, var(--dark-blue) 0%, #1a2530 100%);
+            color: white;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: var(--primary-orange);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background: var(--primary-orange);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: var(--dark-orange);
+        }
+        /* Footer */
+        
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+        
+        .footer-section h3 {
+            color: var(--primary-orange);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+            .demo-phone {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo"><span class="agency-name">BD-AGENCY</span></div>
+            <ul class="nav-links">
+                <li><a href="#features">Fonctionnalités</a></li>
+                <li><a href="#demo">Démonstration</a></li>
+                <li><a href="#process">Fonctionnement</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Communication Médecin-Patient Simplifiée</h1>
+            <p>Notre système de messagerie sécurisée permet une communication fluide entre les patients et les professionnels de santé</p>
+            <a href="#demo" class="cta-button">Voir la démonstration</a>
+        </div>
+    </section>
+
+    <section id="features" class="communication-section">
+        <div class="container">
+            <h2 class="section-title">Comment les patients communiquent avec les médecins</h2>
+            <p class="section-subtitle">Notre plateforme offre plusieurs canaux de communication sécurisés pour assurer des échanges efficaces</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Messagerie Instantanée</h3>
+                    <p>Échangez en temps réel avec votre médecin via une messagerie sécurisée et cryptée.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Visio-consultations</h3>
+                    <p>Consultez votre médecin à distance via des appels vidéo HD sécurisés.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📷</div>
+                    <h3>Partage de documents</h3>
+                    <p>Envoyez facilement vos documents médicaux, photos ou résultats d'analyses.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3>Notifications intelligentes</h3>
+                    <p>Recevez des alertes pour les rappels de rendez-vous et les messages importants.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Gestion des équipes</h3>
+                    <p>Les établissements peuvent gérer plusieurs praticiens avec des droits d'accès différenciés.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Sécurité maximale</h3>
+                    <p>Tous les échanges sont cryptés et conformes aux réglementations de santé.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2 class="section-title">Démonstration de la messagerie</h2>
+            <p class="section-subtitle">Découvrez comment les patients et les médecins communiquent via notre application</p>
+
+            <div class="demo-container">
+                <div class="demo-phone">
+                    <div class="demo-screen">
+                        <div class="demo-screen-header">
+                            Dr. Alain KOUDJO
+                        </div>
+                        <div class="demo-screen-content">
+                            <div class="chat-messages">
+                                <div class="message received">
+                                    <div class="message-content">
+                                        Bonjour Docteur, j'ai des douleurs au niveau du genou depuis hier.
+                                    </div>
+                                    <div class="message-time">10:05</div>
+                                </div>
+
+                                <div class="message sent">
+                                    <div class="message-content">
+                                        Bonjour M. Diallo. Pouvez-vous décrire la douleur? Est-ce une douleur aiguë ou sourde?
+                                    </div>
+                                    <div class="message-time">10:07</div>
+                                </div>
+
+                                <div class="message received">
+                                    <div class="message-content">
+                                        C'est une douleur aiguë lorsque je marche. Je ne peux presque pas plier le genou.
+                                    </div>
+                                    <div class="message-time">10:09</div>
+                                </div>
+
+                                <div class="message sent">
+                                    <div class="message-content">
+                                        Avez-vous enflure ou rougeur? Pouvez-vous prendre une photo et me l'envoyer?
+                                    </div>
+                                    <div class="message-time">10:10</div>
+                                </div>
+
+                                <div class="message received">
+                                    <div class="message-content">
+                                        Oui, il y a un peu d'enflure. Je vous envoie une photo.
+                                    </div>
+                                    <div class="message-time">10:12</div>
+                                </div>
+
+                                <div class="message sent">
+                                    <div class="message-content">
+                                        Merci. Je vois effectivement une inflammation. Prenez du paracétamol et surélevez la jambe. Je vous propose un rendez-vous demain matin à 9h.
+                                    </div>
+                                    <div class="message-time">10:15</div>
+                                </div>
+
+                                <div class="message received">
+                                    <div class="message-content">
+                                        D'accord, je prends le rendez-vous. Merci Docteur.
+                                    </div>
+                                    <div class="message-time">10:16</div>
+                                </div>
+                            </div>
+
+                            <div class="message-input">
+                                <input type="text" placeholder="Tapez votre message...">
+                                <button>➤</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="demo-description">
+                    <h3>Une communication médicale simplifiée</h3>
+
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">✓</div>
+                        <div>
+                            <h4>Messages illimités</h4>
+                            <p>Les patients peuvent échanger librement avec leur médecin</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">✓</div>
+                        <div>
+                            <h4>Partage de fichiers</h4>
+                            <p>Envoi sécurisé de photos, documents et résultats médicaux</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">✓</div>
+                        <div>
+                            <h4>Réponses rapides</h4>
+                            <p>Les médecins s'engagent à répondre sous 24 heures</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-feature">
+                        <div class="demo-feature-icon">✓</div>
+                        <div>
+                            <h4>Historique complet</h4>
+                            <p>Tous les échanges sont conservés dans le dossier patient</p>
+                        </div>
+                    </div>
+
+                    <a href="#contact" class="cta-button">Essayer gratuitement</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process-section">
+        <div class="container">
+            <h2 class="section-title">Comment fonctionne la communication</h2>
+            <p class="section-subtitle">Un processus simple et sécurisé pour faciliter les échanges entre patients et médecins</p>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <h3>Le patient envoie un message</h3>
+                    <p>Le patient décrit ses symptômes ou pose une question via la messagerie sécurisée.</p>
+                </div>
+
+                <div class="process-step">
+                    <h3>Notification au médecin</h3>
+                    <p>Le médecin reçoit une notification sur son application et peut consulter le message.</p>
+                </div>
+
+                <div class="process-step">
+                    <h3>Réponse du médecin</h3>
+                    <p>Le médecin répond au patient, pose des questions supplémentaires ou demande des documents.</p>
+                </div>
+
+                <div class="process-step">
+                    <h3>Échange continu</h3>
+                    <p>Le dialogue se poursuit jusqu'à résolution du problème ou programmation d'une consultation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Configurer la communication pour votre établissement</h2>
+            <p class="section-subtitle">Contactez-nous pour une démonstration personnalisée de notre système de messagerie médicale</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Téléphone</h3>
+                            <p>+229 XX XX XX XX</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p>communication@bdagency.bj</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Adresse</h3>
+                            <p>Lokossa, Bénin</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕒</div>
+                        <div>
+                            <h3>Support technique</h3>
+                            <p>Disponible 7j/7 de 8h à 20h</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <h3 style="color: var(--dark-blue); margin-bottom: 1.5rem; text-align: center;">Demander une démonstration</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="establishment">Établissement</label>
+                            <input type="text" id="establishment" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" placeholder="Décrivez vos besoins en communication..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Envoyer la demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>BD Agency</h3>
+                    <p>Solutions de communication innovantes pour le secteur de la santé.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Nos solutions</h3>
+                    <p>Messagerie médicale sécurisée</p>
+                    <p>Visio-consultations</p>
+                    <p>Gestion des rendez-vous</p>
+                    <p>Dossiers patients électroniques</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Liens rapides</h3>
+                    <p><a href="#features" style="color: #ccc;">Fonctionnalités</a></p>
+                    <p><a href="#demo" style="color: #ccc;">Démonstration</a></p>
+                    <p><a href="#process" style="color: #ccc;">Fonctionnement</a></p>
+                    <p><a href="#contact" style="color: #ccc;">Contact</a></p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Légal</h3>
+                    <p>Conformité RGPD</p>
+                    <p>Certification santé</p>
+                    <p>Mentions légales</p>
+                </div>
+            </div>
+            <p>&copy; 2025 BD Agency - Tous droits réservés</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Merci pour votre demande ! Notre équipe vous contactera rapidement pour planifier une démonstration.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple chat animation for demo
+        setTimeout(function() {
+            const chatMessages = document.querySelector('.chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }, 1000);
+    </script>
+</body>
+
+</html>
